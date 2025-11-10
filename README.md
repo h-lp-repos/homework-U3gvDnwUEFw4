@@ -1,19 +1,89 @@
-# Homework Básico: Consulta Básica en SQL para Resolución de un Requerimiento Real
+# Homework: Generación de Embeddings con Sentence-Transformers
 
-Este repositorio contiene los materiales necesarios para la realización del ejercicio de SQL descrito a continuación.
+## Objetivo
 
-## Estructura del repositorio
+En este ejercicio, aprenderás a generar embeddings de texto utilizando la librería local `sentence-transformers`. El objetivo es comprender el flujo de trabajo para convertir textos en vectores numéricos que representen sus características semánticas.
 
-- `exercise-sql/`: Ejercicio de consulta básica en SQL con scripts para crear y poblar la base de datos, instrucciones para el alumno y guía de solución para docentes.
+## Requisitos
 
-## Ejercicio
+- Python 3.7+
+- pip
 
-Dentro de `exercise-sql/` encontrarás:
+## Instalación
 
-- `database/schema.sql`: Script para crear las tablas `clientes` y `compras`.
-- `database/data.sql`: Script para insertar datos de ejemplo.
-- `instructions.md`: Instrucciones de conexión y uso del entorno SQL (local o en línea).
-- `README.md`: Descripción detallada del ejercicio para el alumno.
-- `solution-guide.md`: Guía de solución de referencia para el docente.
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install sentence-transformers numpy
+```
 
-Clona el repositorio y sigue las instrucciones en `exercise-sql/README.md` para realizar el ejercicio.
+## Descripción del ejercicio
+
+1. Crea un archivo `sentences.txt` con varias oraciones, una por línea.
+2. Implementa el script `embed.py` que:
+   - Carga las oraciones de `sentences.txt`.
+   - Utiliza un modelo de `sentence-transformers` para generar embeddings.
+   - Guarda los embeddings en un archivo `embeddings.npy`.
+3. Ejecuta el script y verifica el resultado.
+
+### Ejemplo de código (embed.py)
+
+```python
+from sentence_transformers import SentenceTransformer
+import numpy as np
+
+def main(input_path: str, output_path: str):
+    model = SentenceTransformer('all-MiniLM-L6-v2')
+    with open(input_path, 'r', encoding='utf-8') as f:
+        sentences = [line.strip() for line in f if line.strip()]
+    embeddings = model.encode(sentences)
+    np.save(output_path, embeddings)
+    print(f'Embeddings generados y guardados en {output_path}')
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description='Genera embeddings para oraciones.')
+    parser.add_argument('--input', type=str, default='sentences.txt', help='Archivo de oraciones')
+    parser.add_argument('--output', type=str, default='embeddings.npy', help='Archivo de salida de embeddings')
+    args = parser.parse_args()
+    main(args.input, args.output)
+```
+
+## Uso
+
+```bash
+python embed.py --input sentences.txt --output embeddings.npy
+```
+
+## Ejemplo de ejecución y output esperado
+
+Dado un `sentences.txt` como:
+
+```
+Hola, ¿cómo estás?
+Este es un ejemplo de oración.
+Machine learning es fascinante.
+```
+
+La ejecución debería mostrar:
+
+```
+Embeddings generados y guardados en embeddings.npy
+```
+
+Y el archivo `embeddings.npy` contendrá un array de forma `(3, 384)` (dependiendo del modelo usado).
+
+## Validación
+
+Para validar tu solución puedes:
+
+- Verificar que `embeddings.npy` existe y su shape coincide con `(N, D)`, donde `N` es el número de oraciones y `D` la dimensión del embedding (por ejemplo, 384).
+- Cargar el archivo y comprobar que los valores no son todos ceros:
+
+```python
+import numpy as np
+emb = np.load('embeddings.npy')
+assert emb.shape[0] > 0 and emb.shape[1] > 0
+assert not np.all(emb == 0), 'Los embeddings no deben ser todos ceros'
+print('Validación exitosa: embeddings generados correctamente.')
+```
