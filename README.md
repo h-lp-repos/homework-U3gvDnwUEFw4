@@ -1,18 +1,19 @@
-# Homework: Consulta Básica en SQL
+# Homework Básico: Consulta Básica en SQL para Resolución de un Requerimiento Real
 
-Repositorio de prueba para la tarea de SQL.
+Este repositorio contiene los materiales necesarios para la realización del ejercicio de SQL descrito a continuación.
 
-## Archivos
+## Estructura del repositorio
 
-- placeholder-1.md: Información de prueba 1
-- placeholder-2.md: Información de prueba 2
-- placeholder-3.md: Información de prueba 3
-- exercise-sql/: Ejercicio de consulta básica en SQL
+- `exercise-sql/`: Ejercicio de consulta básica en SQL con scripts para crear y poblar la base de datos, instrucciones para el alumno y guía de solución para docentes.
 
-## Estructura
+## Ejercicio
 
-Este repositorio contiene los siguientes archivos y carpetas:
+Dentro de `exercise-sql/` encontrarás:
 
-- README.md: Documento principal del repositorio.
-- placeholder-*.md: Archivos de prueba.
-- exercise-sql/: Carpeta con el ejercicio de SQL.
+- `database/schema.sql`: Script para crear las tablas `clientes` y `compras`.
+- `database/data.sql`: Script para insertar datos de ejemplo.
+- `instructions.md`: Instrucciones de conexión y uso del entorno SQL (local o en línea).
+- `README.md`: Descripción detallada del ejercicio para el alumno.
+- `solution-guide.md`: Guía de solución de referencia para el docente.
+
+Clona el repositorio y sigue las instrucciones en `exercise-sql/README.md` para realizar el ejercicio.
